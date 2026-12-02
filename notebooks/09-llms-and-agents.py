@@ -15,7 +15,7 @@
 
 import marimo
 
-__generated_with = "0.25.2"
+__generated_with = "0.24.2"
 app = marimo.App(width="medium", sql_output="polars")
 
 
@@ -152,22 +152,19 @@ def _(mo):
     return
 
 
-@app.cell
-def _():
-    def make_town_name(counts, letters_looked_at, temperature, generator):
-        context = "^" * letters_looked_at
-        letters = []
-        for _ in range(30):
-            options = counts[context]
-            weights = [count ** (1 / temperature) for count in options.values()]
-            letter = generator.choices(list(options), weights=weights)[0]
-            if letter == "$":
-                break
-            letters.append(letter)
-            context = (context + letter)[-letters_looked_at:]
-        return "".join(letters)
-
-    return (make_town_name,)
+@app.function
+def make_town_name(counts, letters_looked_at, temperature, generator):
+    context = "^" * letters_looked_at
+    letters = []
+    for _ in range(30):
+        options = counts[context]
+        weights = [count ** (1 / temperature) for count in options.values()]
+        letter = generator.choices(list(options), weights=weights)[0]
+        if letter == "$":
+            break
+        letters.append(letter)
+        context = (context + letter)[-letters_looked_at:]
+    return "".join(letters)
 
 
 @app.cell(hide_code=True)
@@ -186,10 +183,18 @@ def _(mo):
     return
 
 
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    Prediction: I expect more towns to show up when "letters looked at" is increased to 3.
+    """)
+    return
+
+
 @app.cell
-def _(count_next_letters, make_town_name, random, town_names):
+def _(count_next_letters, random, town_names):
     LETTERS_LOOKED_AT = 1
-    TEMPERATURE = 1.0
+    TEMPERATURE = 1
 
     _generator = random.Random(7)
     _counts = count_next_letters(town_names, LETTERS_LOOKED_AT)
@@ -210,7 +215,7 @@ def _(mo):
 
 
 @app.cell
-def _(count_next_letters, make_town_name, pl, random, town_names):
+def _(count_next_letters, pl, random, town_names):
     _symbols = len(set("".join(town_names))) + 1
     _rows = []
     for _letters in range(1, 6):
