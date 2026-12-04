@@ -898,6 +898,7 @@ def _():
         ("A family home in Quincy, 750 thousand.", 750_000, "Norfolk"),
         ("We are moving to Pittsfield and can spend $350,000.", 350_000, "Berkshire"),
         ("Wellesley, a house with a yard, about $1,200,000.", 1_200_000, "Norfolk"),
+        ("We want a house near the beach.", 1_100_000, "Essex"),
     ]
     len(TEST_SENTENCES)
     return (TEST_SENTENCES,)
@@ -957,6 +958,24 @@ def _(mo):
     2. In a markdown cell, write the count, the cost of one request, and what that cost would be if 1,000 people used your product once a day for a month.
 
     **Going further.** Write a second version of `INSTRUCTIONS`, such as one that gives an example sentence and its JSON. Run the same 10 sentences with each version and compare the count and the cost.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    1. I added the sentence and criteria "We want a house near the beach.", 1_100_000, "Essex" as a test case. The model did get it wrong- it said "0" for the cost and Barnstable instead of "Essex" for the location.
+
+    2.
+    """)
+    return
+
+
+@app.cell
+def _(mo):
+    mo.md(r"""
+    2. Count: 10 of 11 test sentences came back right. The whole test cost at most $0.001054 for 11 requests, so one request costs about $0.001054 / 11 = $0.0000958 (about $0.0001). If 1,000 people used the product once a day for 30 days, that is 1,000 \times 30 = 30{,}000 requests, costing about 30{,}000 \times \$0.0000958 \approx \$2.87 for the month.
     """)
     return
 
