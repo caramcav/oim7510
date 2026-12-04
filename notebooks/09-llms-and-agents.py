@@ -478,7 +478,7 @@ def _():
     def text_of(model_reply):
         return "".join(block.text for block in model_reply.content if block.type == "text")
 
-    SENTENCE = "Two adults, a house around $700,000, close to the beach "
+    SENTENCE = "We want a nice house"
     ##"Two children, a house around 800,000 dollars, close to Boston."
     return SENTENCE, text_of
 
@@ -866,6 +866,8 @@ def _(mo):
 def _(mo):
     mo.md(r"""
     1. I changed SENTENCE to "Two adults, a house around $700,000, close to the beach" and the result it returned was Barnstable county, which makes sense since the towns in Barnstable are close to the beach.
+    2. I changed SENTENCE to "We want a nice house," which is highly subjective since it doesn't list any location or price preferences. If that were to happen with my product, the agent should follow up with some specific questions to help guide the answer towards the location and pricing preferences.
+    3.
     """)
     return
 
