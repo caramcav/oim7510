@@ -478,8 +478,17 @@ def _():
     def text_of(model_reply):
         return "".join(block.text for block in model_reply.content if block.type == "text")
 
-    SENTENCE = "Two children, a house around 800,000 dollars, close to Boston."
+    SENTENCE = "Two adults, a house around $700,000, close to the beach "
+    ##"Two children, a house around 800,000 dollars, close to Boston."
     return SENTENCE, text_of
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    The reply will be hard for our code to use to filter the towns. "Around 800,000" doesn't have specific criteria, i.e less than $800,000, how much more or less than $800,000 they'd be okay with, etc. Similarly, "close to Boston" will be hard to gauge without more specific criteria-such as a county. Finally, the existing town data doesn't take into account properties that would be preferred by families with two kids.
+    """)
+    return
 
 
 @app.cell
@@ -628,6 +637,14 @@ def _(mo):
     Norfolk has 28 towns. `x' OR '1'='1` returns all 351, which is SQL injection, as in notebook 8. A user cannot type into this query directly. The model writes the county, so the question is whether a user can get the model to write that.
 
     🙋 Predict what the model will put in `county` for the sentence in the next cell.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    Prediction: The model will put in "x" for county
     """)
     return
 
@@ -841,6 +858,14 @@ def _(mo):
     5. In `explain_result`, delete *and compute no new ones*, and run it again. Does `numbers_not_given` list anything now?
 
     **Going further.** Ask your agent to add a third value, the number of bedrooms, to the JSON and to `check_values`.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    1. I changed SENTENCE to "Two adults, a house around $700,000, close to the beach" and the result it returned was Barnstable county, which makes sense since the towns in Barnstable are close to the beach.
     """)
     return
 
