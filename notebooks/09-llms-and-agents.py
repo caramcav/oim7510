@@ -831,7 +831,7 @@ def _(MODEL, client, norfolk_facts, numbers_not_given, text_of):
             thinking={"type": "disabled"},
             system=(
                 "Explain these facts to a home buyer in two sentences. "
-                "Use only the numbers given, and compute no new ones."
+                "Use only the numbers given"
             ),
             messages=[{"role": "user", "content": facts}],
         )
@@ -868,7 +868,7 @@ def _(mo):
     2. I changed SENTENCE to "We want a nice house," which is highly subjective since it doesn't list any location or price preferences. If that were to happen with my product, the agent should follow up with some specific questions to help guide the answer towards the location and pricing preferences.
     3. When I changed "county" to "town" in the instructions, the values were the same (Middlesex and $800,000) but the label for "Middlesex" was "town" instead of "county." Later on in the code, the following error came up within "find_towns":'The AI step could not read that: not a county in the database: None'. The error was caught at this point, but for the wrong reason. The error makes it sound like there the model doesn't know the county, but in reality the code is just looking at the wrong place.
     4. Priority sentence I'll try "We want the least expensive home we can find." I predict that this will return a priority of "cheapest homes". I confirmed this was the case when I ran the updated sentence through the code. When I updated the priority sentence to "We want a house by a train," which doesn't meet any of the criteria since there isn't neccessarily a correlation between train locations and income/home value/taxes. The function still returned a "cheapest homes" priority, since the model is forced to pick one of them. I would add another option to tell the user that "preference does not fit available options" and potentially prompt user with the three availble options so they can share what of those options they value most.
-    5. 5.
+    5. I deleted "and compute no new ones" and it didn't add any new numbers the first time I ran it, but when I ran it another time it did add a new number, which was caught in the "numbers not in the facts." It had calculated the difference between the highest and lowest tax bills and shared that number.
     """)
     return
 
