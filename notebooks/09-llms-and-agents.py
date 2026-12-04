@@ -532,7 +532,7 @@ def _(MODEL, client, county_names, json, text_of):
     INSTRUCTIONS = (
         "Read what a home buyer wrote. Reply with JSON only, with two keys: "
         '"price", the price of the house in dollars as a number, and '
-        '"town", one of these Massachusetts counties: ' + ", ".join(county_names) + "."
+        '"county", one of these Massachusetts counties: ' + ", ".join(county_names) + "."
     )
 
     def read_json(text):
@@ -767,7 +767,7 @@ def _(mo):
 
 @app.cell
 def _(MODEL, PRIORITIES, client, text_of, towns_by_priority):
-    PRIORITY_SENTENCE = "We just want the smallest property tax bill we can find."
+    PRIORITY_SENTENCE = "We want a house by a train"
 
     def choose_priority(sentence):
         model_reply = client.messages.create(
@@ -867,7 +867,8 @@ def _(mo):
     1. I changed SENTENCE to "Two adults, a house around $700,000, close to the beach" and the result it returned was Barnstable county, which makes sense since the towns in Barnstable are close to the beach.
     2. I changed SENTENCE to "We want a nice house," which is highly subjective since it doesn't list any location or price preferences. If that were to happen with my product, the agent should follow up with some specific questions to help guide the answer towards the location and pricing preferences.
     3. When I changed "county" to "town" in the instructions, the values were the same (Middlesex and $800,000) but the label for "Middlesex" was "town" instead of "county." Later on in the code, the following error came up within "find_towns":'The AI step could not read that: not a county in the database: None'. The error was caught at this point, but for the wrong reason. The error makes it sound like there the model doesn't know the county, but in reality the code is just looking at the wrong place.
-    4.
+    4. Priority sentence I'll try "We want the least expensive home we can find." I predict that this will return a priority of "cheapest homes". I confirmed this was the case when I ran the updated sentence through the code. When I updated the priority sentence to "We want a house by a train," which doesn't meet any of the criteria since there isn't neccessarily a correlation between train locations and income/home value/taxes. The function still returned a "cheapest homes" priority, since the model is forced to pick one of them. I would add another option to tell the user that "preference does not fit available options" and potentially prompt user with the three availble options so they can share what of those options they value most.
+    5. 5.
     """)
     return
 
