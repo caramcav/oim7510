@@ -186,7 +186,7 @@ def _(mo):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    Prediction: I expect more towns to show up when "letters looked at" is increased to 3.
+    1. Prediction: I expect more real towns to show up when "letters looked at" is increased to 3.
     """)
     return
 
@@ -194,7 +194,7 @@ def _(mo):
 @app.cell
 def _(count_next_letters, random, town_names):
     LETTERS_LOOKED_AT = 1
-    TEMPERATURE = 1
+    TEMPERATURE = 1.0
 
     _generator = random.Random(7)
     _counts = count_next_letters(town_names, LETTERS_LOOKED_AT)
@@ -203,6 +203,22 @@ def _(count_next_letters, random, town_names):
     ]
     real_towns_made = sum(made in town_names for made in made_names)
     made_names, f"{real_towns_made} of 12 are real towns"
+    return
+
+
+@app.cell
+def _():
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    2. What changes at temperature of 0.3 and 2.0:
+    At temperature of 0.3, the names are much shorter- including "m", "we", "bon" etc. At a temperature of 2.0, the names are much longer, but they sound less like actual town names as the letters stringed together are unlikely combinations.
+
+    3. "Arilstre" sounds like it could be a real town name, but the "stre" ending is unlikely. It's also unlikely that "l" would be followed by "s" in the middle of a town name. A person would have to know that these combinations of letters were unlikely to know this wasn't an actual Massachusetts town name.
+    """)
     return
 
 
@@ -302,6 +318,94 @@ def _(mo):
     A real LLM is this program at a much larger size: pieces of words in place of letters, billions of numbers in place of 4,192, and much of the text people have published in place of 351 names. Training it this way gives a model that continues documents. A second stage of training, on conversations that people wrote and rated, makes it answer questions the way ChatGPT does.
 
     **Going further.** Read Karpathy's post, then ask your agent to explain the `gpt` function line by line.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    1. What it printed:
+    sample  1: eadsston
+    sample  2: share
+    sample  3: sewnbor
+    sample  4: bongham
+    sample  5: angham
+    sample  6: ninmer
+    sample  7: rolle
+    sample  8: neston
+    sample  9: hamar
+    sample 10: coumen
+    sample 11: bratham
+    sample 12: arin
+    sample 13: pammar
+    sample 14: wentham
+    sample 15: wanlind
+    sample 16: nallest
+    sample 17: oropon
+    sample 18: marngham
+    sample 19: wayngling
+    sample 20: lesthiad
+
+    2. The names have similar endings as actual Massachusetts towns- "ham," "on" and "am." Nobody told the agent this; the agent figured out those patterns from the data set.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    Question 3:
+
+    1. What changed when temperature went from 0.5 to 1.0: the names didn't show as many common Massachusetts endings as they did when temperature was set at "1."
+
+    Actual output:
+    sample  1: deatham
+    sample  2: noudrhanf
+    sample  3: sanckbre
+    sample  4: pewock
+    sample  5: easthbrkfilesher
+    sample  6: sharllon
+    sample  7: oncwon
+    sample  8: samfierd
+    sample  9: cakeangn
+    sample 10: nalpavit
+    sample 11: lintstol
+    sample 12: minchbiem
+    sample 13: pluror
+    sample 14: nound
+    sample 15: ngorow
+    sample 16: nyunorwl
+    sample 17: hesngu amah
+    sample 18: a
+    sample 19: destoton
+    sample 20: boley
+
+    2. What changed when num_steps went from 1000 to 200:
+    The outputted names sounded even less like Massachusetts town names- the combinations of letters were even less likely, and there was even a space at the beginning of one of the names- " amahs"
+
+
+    Actual output:
+    sample  1: chasong
+    sample  2: nlndter
+    sample  3: furbifld
+    sample  4: eorivlam
+    sample  5: darorm
+    sample  6: martouert
+    sample  7: masprwon
+    sample  8: eaxtertelgld
+    sample  9: awabdeartor
+    sample 10: aloaviy
+    sample 11: linttotar
+    sample 12: roehfaleew
+    sample 13: werstiq
+    sample 14: icsrmor
+    sample 15: wor
+    sample 16: uintharn
+    sample 17: sen
+    sample 18:  amahs
+    sample 19: ceswryur
+    sample 20: aokgugeln
     """)
     return
 
