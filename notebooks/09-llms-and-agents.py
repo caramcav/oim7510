@@ -967,15 +967,7 @@ def _(mo):
     mo.md(r"""
     1. I added the sentence and criteria "We want a house near the beach.", 1_100_000, "Essex" as a test case. The model did get it wrong- it said "0" for the cost and Barnstable instead of "Essex" for the location.
 
-    2.
-    """)
-    return
-
-
-@app.cell
-def _(mo):
-    mo.md(r"""
-    2. Count: 10 of 11 test sentences came back right. The whole test cost at most $0.001054 for 11 requests, so one request costs about $0.001054 / 11 = $0.0000958 (about $0.0001). If 1,000 people used the product once a day for 30 days, that is 1,000 \times 30 = 30{,}000 requests, costing about 30{,}000 \times \$0.0000958 \approx \$2.87 for the month.
+    2. The total count of requests is 11, and the cost for all of those came out to $0.001054. Divided by 11, that's about $0.0001 per request. If 1,000 people used my product once a day for a month, that'd be about $0.0001 * 1000 * 30 = ~$3 for the month.
     """)
     return
 
