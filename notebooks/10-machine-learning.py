@@ -15,7 +15,7 @@
 
 import marimo
 
-__generated_with = "0.26.1"
+__generated_with = "0.24.2"
 app = marimo.App(width="medium", sql_output="polars")
 
 
@@ -486,6 +486,26 @@ def _(mo):
     return
 
 
+@app.cell
+def _(LogisticRegression, validation_accuracy):
+    validation_accuracy(LogisticRegression(), ["days_since_last"])
+    return
+
+
+@app.cell
+def _(LogisticRegression, validation_accuracy):
+    validation_accuracy(LogisticRegression(), ["log_orders"])
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    The "log orders" feature has about 5% higher validation accuracy (68.5% vs. 63.4%), therefore this feature tells the model more about whether a customer comes back. This equate to about 5%
+    """)
+    return
+
+
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
@@ -670,6 +690,50 @@ def _(mo):
     return
 
 
+@app.cell
+def _(more_features, validation_accuracy):
+    #Question 1
+    from sklearn.ensemble import HistGradientBoostingClassifier
+
+    validation_accuracy(HistGradientBoostingClassifier(random_state=0), more_features)
+
+    return (HistGradientBoostingClassifier,)
+
+
+@app.cell
+def _(
+    HistGradientBoostingClassifier,
+    accuracy_score,
+    more_features,
+    training_features,
+):
+    #Question 2
+    _boost_model = HistGradientBoostingClassifier(random_state=0).fit(
+        training_features.select(more_features), training_features["bought_again"]
+    )
+    accuracy_score(
+        training_features["bought_again"],
+        _boost_model.predict(training_features.select(more_features)),
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    Question 2 written answer: The model is overfitting on the training data as the training data accuracy is higher (~83%) than the model's accuracy on the validation data set (~66%).
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    Question 3: I'd give the marketing team the logistic regression model because it's accuracy on the training model is the highest (~70%) vs. 65% for the random forest model and 66% from the HistGradientBoosting model.
+    """)
+    return
+
+
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
@@ -815,6 +879,22 @@ def _(mo):
     2. In a markdown cell, name the baseline you would compare it with, and explain how you would test it before showing a prediction to a user.
 
     **Going further.** Add the model to your product: go through sections 4 to 7 on your own table, and show each prediction with its result on the test rows.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    Question 1: My final project is already built to use historical weather data to generate predictions about weather conditions such as temperature . Those predictions could be improved by training a model on key parameters that influence temperature on future days. The model would learn from the rows in the database- each one with weather data from a date in a given city. It could use features such as previous day temperatures and humidities to help preduct future temperature or precipitation outcomes.
+    """)
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.md(r"""
+    Question 2: The baseline I would use is assuming that the tomorrow's temperature is the same as today's. I would run the model I developed using training data on the validation data to determine the difference between predicted and actual temperatures. I would compare that with what the difference would be if the temperature for a given day was the same as a previous day's temperature for the same validation data set. I would only show it to a user if the model predicted the values with lower error than the baseline.
     """)
     return
 
